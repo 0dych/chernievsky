@@ -2,6 +2,7 @@
   const STORAGE_KEY = "chernievsky-portfolio-data";
   const MEDIA_CLASSES = [
     "tochka-media",
+    "tochka-e-media",
     "profdezzak-media",
     "smile-media",
     "horizon-media",
@@ -24,16 +25,33 @@
     },
     works: [
       {
-        title: "Tochka НАССР — Desktop App (Windows)",
-        categoryUk: "Власний продукт · Windows App",
-        categoryEn: "Own Product · Windows Desktop App",
+        title: "Tochka НАССР v2.4.2 & Інспектор (Windows + Android)",
+        categoryUk: "Власний продукт · Windows + Android",
+        categoryEn: "Own Product · Windows + Android APK",
         descriptionUk:
-          "Професійний офлайн-редактор схем будівель, 3-рівневого пест-контролю та потоків НАССР: багатоповерховий PDF, Розумний аудит, Журнал моніторингу, QR-наліпки на пастки та захист Ed25519.",
+          "Офлайн-екосистема 2-в-1 для пест-контролю та НАССР: Windows CAD-редактор v2.4.2, Міні-CRM, калькулятор КП PDF, журнал і тренди + Android-додаток «Tochka Інспектор» із QR-сканером та польовим скетчером.",
         descriptionEn:
-          "Professional offline Windows CAD editor for building plans, 3-level pest control, and HACCP flows: multi-page PDF, Smart HACCP Audit, Monitoring Log, QR trap labels, and Ed25519 licensing.",
+          "2-in-1 offline HACCP & pest-control ecosystem: Windows CAD editor v2.4.2, built-in Mini-CRM, Quote PDF calculator, monitoring trends + Android field app 'Tochka Inspektоr' with QR scanner & mobile CAD sketcher.",
         url: "tochka/index.html",
         media: "tochka-media",
-        type: "web",
+        type: "software",
+        tagsUk: ["Windows v2.4.2", "Android APK", "Міні-CRM", "КП PDF"],
+        tagsEn: ["Windows v2.4.2", "Android APK", "Mini-CRM", "Quote PDF"],
+        featured: true
+      },
+      {
+        title: "Tochka Електрик v2.2.1 — 3D САПР (Windows)",
+        categoryUk: "Власний продукт · Windows САПР",
+        categoryEn: "Own Product · Windows 3D CAD",
+        descriptionUk:
+          "Офлайн САПР 5-в-1 для електриків та інженерів: 2D-план у мм, розгортки стін, конструктор щитової DIN + наліпки 1:1, лабораторія СЕС і блекаутів, 3D Three.js, авто-аудит ПУЕ, кошторис, DXF та 5-сторінковий PDF-альбом.",
+        descriptionEn:
+          "5-in-1 offline CAD for electricians & engineers: 2D plan in mm, wall elevations, DIN switchboard builder + 1:1 labels, solar/blackout simulator, Three.js 3D view, PUE audit, auto BOM, DXF & 5-page PDF album.",
+        url: "tochka_e/index.html",
+        media: "tochka-e-media",
+        type: "software",
+        tagsUk: ["2D/3D САПР", "Щитова DIN", "Лабораторія СЕС", "DXF / PDF"],
+        tagsEn: ["2D/3D CAD", "DIN Panel", "Solar/Blackout Lab", "DXF / PDF"],
         featured: true
       },
       {
@@ -47,7 +65,9 @@
         url: "https://profdezzak.com.ua/",
         media: "profdezzak-media",
         type: "web",
-        featured: true
+        tagsUk: ["Live сайт", "Адаптив", "SEO-структура"],
+        tagsEn: ["Live site", "Responsive", "SEO structure"],
+        featured: false
       },
       {
         title: "SMILE Custom - Clickable Storefront Demo",
@@ -117,18 +137,42 @@
   };
 
   function inferWorkType(work) {
-    if (work.type) return work.type;
     const url = (work.url || "").toLowerCase();
+    if (url.includes("tochka/") || url.includes("tochka_e/")) return "software";
+    if (work.type) return work.type;
     if (url.includes("profdezzak") || url.includes("demos/") || work.media === "web-media" || work.media === "code-media") {
       return "web";
     }
     return "branding";
   }
 
+  function getWorkCtaText(work, lang) {
+    const url = (work.url || "").toLowerCase();
+    if (url.includes("tochka/")) {
+      return lang === "en" ? "Explore Tochka HACCP ↗" : "Детальніше про Tochka НАССР ↗";
+    }
+    if (url.includes("tochka_e/")) {
+      return lang === "en" ? "Explore Tochka Elektrik ↗" : "Детальніше про Tochka Електрик ↗";
+    }
+    if (url.includes("profdezzak")) {
+      return lang === "en" ? "Visit profdezzak.com.ua ↗" : "Відкрити profdezzak.com.ua ↗";
+    }
+    if (url.includes("demos/")) {
+      return lang === "en" ? "Launch interactive demo ↗" : "Запустити інтерактивне демо ↗";
+    }
+    if (url.includes("behance.net")) {
+      return lang === "en" ? "View case on Behance ↗" : "Дивитись кейс на Behance ↗";
+    }
+    return lang === "en" ? "Open project ↗" : "Відкрити проєкт ↗";
+  }
+
   function getWorkBadge(work, lang) {
     const url = (work.url || "").toLowerCase();
     if (url.includes("tochka/")) {
-      return { text: lang === "en" ? "WINDOWS APP · LAUNCH" : "WINDOWS APP · 3 499 ₴", kind: "live" };
+      return { text: lang === "en" ? "WINDOWS + ANDROID" : "ПК + ANDROID · 3 499 ₴", kind: "live" };
+    }
+    if (url.includes("tochka_e/")) {
+      return { text: lang === "en" ? "WINDOWS 3D CAD · v2.2.1" : "WINDOWS САПР · v2.2.1", kind: "live" };
     }
     if (url.includes("profdezzak")) {
       return { text: lang === "en" ? "LIVE WEBSITE" : "LIVE САЙТ", kind: "live" };
@@ -161,9 +205,15 @@
       const missingBase = base.works.filter(
         (baseWork) => !cleanPatchWorks.some((work) => work.url === baseWork.url || work.title === baseWork.title)
       );
-      const profdezBase = missingBase.filter((w) => (w.url || "").includes("profdezzak"));
-      const restBase = missingBase.filter((w) => !(w.url || "").includes("profdezzak"));
-      works = [...profdezBase, ...cleanPatchWorks, ...restBase];
+      const topBase = missingBase.filter((w) => {
+        const u = (w.url || "").toLowerCase();
+        return u.includes("tochka/") || u.includes("tochka_e/") || u.includes("profdezzak");
+      });
+      const restBase = missingBase.filter((w) => {
+        const u = (w.url || "").toLowerCase();
+        return !u.includes("tochka/") && !u.includes("tochka_e/") && !u.includes("profdezzak");
+      });
+      works = [...topBase, ...cleanPatchWorks, ...restBase];
     } else {
       works = base.works;
     }
@@ -210,8 +260,15 @@
     const frag = document.createDocumentFragment();
     if (mediaClass === "tochka-media") {
       const wrap = document.createElement("div");
-      wrap.style.cssText = "position:absolute;inset:0;overflow:hidden;background:#0f1117;";
-      wrap.innerHTML = `<img src="tochka/screenshots/shot-editor.png" alt="Tochka НАССР" style="width:100%;height:100%;object-fit:cover;object-position:center top;opacity:0.92;" />`;
+      wrap.className = "shot-preview-wrap";
+      wrap.innerHTML = `<img src="tochka/screenshots/shot-editor.png" alt="Tochka НАССР" loading="lazy" decoding="async" />`;
+      frag.append(wrap);
+      return frag;
+    }
+    if (mediaClass === "tochka-e-media") {
+      const wrap = document.createElement("div");
+      wrap.className = "shot-preview-wrap";
+      wrap.innerHTML = `<img src="tochka_e/screenshots/shot-2d.png" alt="Tochka Електрик v2.2.1" loading="lazy" decoding="async" />`;
       frag.append(wrap);
       return frag;
     }
@@ -269,10 +326,27 @@
     const activeFilterBtn = document.querySelector(".work-filter-btn.active");
     const activeFilter = activeFilterBtn ? activeFilterBtn.dataset.filter : "all";
 
+    const counts = { all: siteData.works.length, software: 0, web: 0, branding: 0 };
+    siteData.works.forEach((w) => {
+      const t = inferWorkType(w);
+      if (counts[t] !== undefined) counts[t] += 1;
+    });
+    document.querySelectorAll(".work-filter-btn").forEach((btn) => {
+      const f = btn.dataset.filter;
+      let countEl = btn.querySelector(".filter-count");
+      if (!countEl) {
+        countEl = document.createElement("span");
+        countEl.className = "filter-count";
+        btn.append(countEl);
+      }
+      if (counts[f] !== undefined) countEl.textContent = String(counts[f]);
+    });
+
     grid.replaceChildren(
       ...siteData.works.map((work, index) => {
         const workType = inferWorkType(work);
-        const isFeatured = Boolean(work.featured || (work.url || "").includes("profdezzak"));
+        const urlLower = (work.url || "").toLowerCase();
+        const isFeatured = Boolean(workType === "software" || (work.featured && !urlLower.includes("profdezzak")));
         const badgeInfo = getWorkBadge(work, lang);
 
         const card = document.createElement("a");
@@ -282,9 +356,11 @@
           card.classList.add("is-filtered-out");
         }
         card.href = work.url || "#work";
-        card.target = "_blank";
-        card.rel = "noreferrer";
-        card.style.transitionDelay = `${Math.min(index * 70, 320)}ms`;
+        if (urlLower.startsWith("http")) {
+          card.target = "_blank";
+          card.rel = "noreferrer";
+        }
+        card.style.transitionDelay = `${Math.min(index * 60, 280)}ms`;
 
         const mediaClass = MEDIA_CLASSES.includes(work.media) ? work.media : MEDIA_CLASSES[index % 4];
         const media = document.createElement("div");
@@ -328,12 +404,22 @@
           body.append(description);
         }
 
-        if (isFeatured) {
-          const cta = document.createElement("span");
-          cta.className = "work-live-link";
-          cta.textContent = lang === "en" ? "Visit profdezzak.com.ua ↗" : "Відкрити profdezzak.com.ua ↗";
-          body.append(cta);
+        const tags = lang === "en" ? work.tagsEn || work.tagsUk : work.tagsUk || work.tagsEn;
+        if (Array.isArray(tags) && tags.length > 0) {
+          const tagRow = document.createElement("div");
+          tagRow.className = "work-tags";
+          tags.forEach((t) => {
+            const chip = document.createElement("span");
+            chip.textContent = t;
+            tagRow.append(chip);
+          });
+          body.append(tagRow);
         }
+
+        const cta = document.createElement("span");
+        cta.className = `work-live-link${isFeatured ? " is-featured-cta" : ""}`;
+        cta.textContent = getWorkCtaText(work, lang);
+        body.append(cta);
 
         card.append(media, body);
         return card;

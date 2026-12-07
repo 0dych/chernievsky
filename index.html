@@ -2,12 +2,84 @@
 <html lang="uk">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Іван Чернієвський — графічний дизайнер та веб-розробник</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#07080a" />
+    <title>Іван Чернієвський — Графічний дизайнер, розробник сайтів та додатків (Windows / Android)</title>
     <meta
       name="description"
-      content="Портфоліо графічного дизайнера та веб-розробника: логотипи, айдентика, брендинг, сайти та веб-сервіси."
+      content="Портфоліо Івана Чернієвського (Chernievsky Ivan): графічний дизайн, логотипи й айдентика, розробка сайтів і веб-сервісів, власні офлайн-програми Tochka НАССР та Tochka Електрик для Windows і Android."
     />
+    <meta
+      name="keywords"
+      content="Іван Чернієвський, Chernievsky Ivan, графічний дизайнер Україна, веб-розробник, розробка сайтів, логотип айдентика, Tochka НАССР, Tochka Електрик, розробка додатків Windows Android"
+    />
+    <meta name="author" content="Іван Чернієвський (Chernievsky Ivan)" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://0dych.github.io/chernievsky/" />
+    <link rel="icon" type="image/png" href="mylogo.png" />
+
+    <!-- Open Graph / Telegram / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:site_name" content="Chernievsky Ivan" />
+    <meta property="og:url" content="https://0dych.github.io/chernievsky/" />
+    <meta property="og:title" content="Іван Чернієвський — Графічний дизайнер та розробник (Веб, Windows, Android)" />
+    <meta
+      property="og:description"
+      content="Дизайн, айдентика, сучасні сайти, веб-сервіси та власні офлайн-програми Tochka НАССР і Tochka Електрик."
+    />
+    <meta property="og:image" content="https://0dych.github.io/chernievsky/tochka/screenshots/shot-editor.png" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Іван Чернієвський — Графічний дизайнер та розробник" />
+    <meta
+      name="twitter:description"
+      content="Дизайн, айдентика, сайти, веб-сервіси та власні програми Tochka НАССР і Tochka Електрик."
+    />
+    <meta name="twitter:image" content="https://0dych.github.io/chernievsky/tochka/screenshots/shot-editor.png" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "name": "Іван Чернієвський",
+            "alternateName": "Chernievsky Ivan",
+            "url": "https://0dych.github.io/chernievsky/",
+            "image": "https://github.com/0dych.png?size=800",
+            "jobTitle": "Графічний дизайнер та розробник ПЗ і веб-сервісів",
+            "address": {
+              "@type": "PostalAddress",
+              "addressCountry": "UA"
+            },
+            "sameAs": [
+              "https://github.com/0dych",
+              "https://www.behance.net/ichernievsky",
+              "https://www.linkedin.com/in/7chernievsky/",
+              "https://t.me/epicdramma"
+            ],
+            "knowsAbout": [
+              "Graphic Design",
+              "Brand Identity",
+              "Web Development",
+              "Windows Desktop Software",
+              "Android Apps",
+              "CAD Software"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "name": "Chernievsky Ivan Portfolio",
+            "url": "https://0dych.github.io/chernievsky/",
+            "inLanguage": ["uk", "en"]
+          }
+        ]
+      }
+    </script>
     <link rel="stylesheet" href="styles.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,7 +100,7 @@
         </span>
         <span class="brand-text">
           <strong>Chernievsky Ivan</strong>
-          <small data-i18n="brand-role">Графічний дизайнер та веб-розробник</small>
+          <small data-i18n="brand-role">Графічний дизайнер та розробник</small>
         </span>
       </a>
 
@@ -38,6 +110,7 @@
         <a href="#process" data-section="process" data-i18n="nav-process">Процес</a>
         <a href="#contact" data-section="contact" data-i18n="nav-contact">Контакти</a>
         <a href="tochka/index.html" style="color: var(--accent);">Tochka НАССР ↗</a>
+        <a href="tochka_e/index.html" style="color: var(--cyan);">Tochka Електрик ↗</a>
       </nav>
 
       <div class="header-actions">
@@ -53,7 +126,7 @@
         <div class="hero-copy-dash">
           <div class="eyebrow-dash">
             <span class="status-dot"></span>
-            <span data-i18n="hero-eyebrow">CREATIVE DESIGN &amp; WEB STUDIO · UA / WORLDWIDE</span>
+            <span data-i18n="hero-eyebrow">DESIGN, SOFTWARE &amp; WEB STUDIO · UA / WORLDWIDE</span>
           </div>
 
           <h1 id="hero-title" class="title-dash" data-i18n="hero-title-dash">
@@ -61,7 +134,7 @@
           </h1>
 
           <p class="hero-lead-dash" data-i18n="hero-lead-dash">
-            Створюю логотипи, айдентику, банери, обкладинки, сайти та веб-сервіси з характером для сучасних брендів.
+            Створюю десктопні й мобільні додатки (Windows / Android), сучасні сайти, веб-сервіси, логотипи та айдентику з характером.
           </p>
 
           <div class="hero-actions-dash">
@@ -121,13 +194,13 @@
                   <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
                 </div>
                 <div class="editor-body">
-                  <span class="kw">const</span> creator <span class="op">=</span> {<br />
-                  &nbsp;&nbsp;role: <span class="str">"Design &amp; Web-Dev"</span>,<br />
-                  &nbsp;&nbsp;craft: [<span class="str">"Identity"</span>, <span class="str">"Sites"</span>, <span class="str">"Apps"</span>],<br />
-                  &nbsp;&nbsp;live: <span class="str">"profdezzak.com.ua"</span>,<br />
+                  <span class="kw">const</span> studio <span class="op">=</span> {<br />
+                  &nbsp;&nbsp;role: <span class="str">"Design, Apps &amp; Web"</span>,<br />
+                  &nbsp;&nbsp;apps: [<span class="str">"Tochka НАССР"</span>, <span class="str">"Електрик"</span>],<br />
+                  &nbsp;&nbsp;stack: [<span class="str">"Windows"</span>, <span class="str">"Android"</span>, <span class="str">"Web"</span>],<br />
                   &nbsp;&nbsp;available: <span class="kw lime">true</span><br />
                   };<br />
-                  <span class="cmd">buildBrand(creator);</span> <span class="cursor">▌</span>
+                  <span class="cmd">launchProduct(studio);</span> <span class="cursor">▌</span>
                 </div>
               </div>
             </div>
@@ -135,11 +208,11 @@
             <div class="dash-expertise">
               <span class="ex-title" data-i18n="expertise-title">ЕКСПЕРТИЗА</span>
               <div class="ex-tags">
-                <span data-i18n="tag-1">ЛОГОТИПИ</span>
-                <span data-i18n="tag-2">БРЕНДИНГ</span>
-                <span data-i18n="tag-3">БАНЕРИ</span>
-                <span data-i18n="tag-4">САЙТИ</span>
-                <span data-i18n="tag-5">ВЕБ-СЕРВІСИ</span>
+                <span data-i18n="tag-1">WINDOWS ПЗ</span>
+                <span data-i18n="tag-2">ANDROID APK</span>
+                <span data-i18n="tag-3">САЙТИ</span>
+                <span data-i18n="tag-4">ВЕБ-СЕРВІСИ</span>
+                <span data-i18n="tag-5">БРЕНДИНГ</span>
               </div>
             </div>
 
@@ -152,8 +225,8 @@
                 <div class="g-dot-blue"></div>
               </div>
               <div class="footer-desc">
-                <strong data-i18n="footer-tags">ЛОГОТИПИ · БРЕНДИНГ · САЙТИ</strong>
-                <p data-i18n="footer-desc">Створюю айдентику, обкладинки, банери, сайти та веб-сервіси для брендів.</p>
+                <strong data-i18n="footer-tags">ДИЗАЙН · ДОДАТКИ · САЙТИ</strong>
+                <p data-i18n="footer-desc">Створюю Windows/Android-додатки, айдентику, сайти та веб-сервіси для бізнесу.</p>
               </div>
             </div>
           </div>
@@ -161,19 +234,19 @@
 
         <section class="ticker hero-ticker" aria-label="Напрямки роботи">
           <div class="ticker-track">
-            <span data-i18n="ticker-1">Логотипи</span>
+            <span data-i18n="ticker-1">Windows ПЗ</span>
             <span class="ticker-sep" aria-hidden="true">✦</span>
-            <span class="is-outline" data-i18n="ticker-2">Айдентика</span>
+            <span class="is-outline" data-i18n="ticker-2">Android APK</span>
             <span class="ticker-sep" aria-hidden="true">✦</span>
             <span data-i18n="ticker-3">Веб-дизайн</span>
             <span class="ticker-sep" aria-hidden="true">✦</span>
-            <span class="is-outline" data-i18n="ticker-4">Поліграфія</span>
+            <span class="is-outline" data-i18n="ticker-4">Айдентика</span>
             <span class="ticker-sep" aria-hidden="true">✦</span>
-            <span data-i18n="ticker-5">Обкладинки</span>
+            <span data-i18n="ticker-5">3D САПР</span>
             <span class="ticker-sep" aria-hidden="true">✦</span>
-            <span class="is-outline" data-i18n="ticker-6">Банери</span>
+            <span class="is-outline" data-i18n="ticker-6">Логотипи</span>
             <span class="ticker-sep" aria-hidden="true">✦</span>
-            <span data-i18n="ticker-7">Промо-сайти</span>
+            <span data-i18n="ticker-7">Веб-сервіси</span>
             <span class="ticker-sep" aria-hidden="true">✦</span>
             <span class="is-outline" data-i18n="ticker-8">Брендинг</span>
             <span class="ticker-sep" aria-hidden="true">✦</span>
@@ -181,63 +254,36 @@
         </section>
       </section>
 
-      <section id="services" class="section services-section services-combo reveal" aria-labelledby="quick-offer-title">
-        <div class="quick-offer">
-          <div class="quick-offer-head">
-            <div class="badge-dash">
-              <span class="status-dot"></span>
-              <span data-i18n="quick-badge">Що я роблю</span>
-            </div>
-            <h2 id="quick-offer-title" data-i18n="quick-title">Від айдентики до готового веб-продукту</h2>
-          </div>
-          <div class="quick-offer-grid">
-            <article class="quick-offer-card spotlight-card reveal-item">
-              <span class="card-num">01</span>
-              <h3 data-i18n="quick-1-title">Айдентика та логотипи</h3>
-              <p data-i18n="quick-1-desc">Логотип, кольори, типографіка і базова система стилю для бренду.</p>
-            </article>
-            <article class="quick-offer-card spotlight-card reveal-item" style="transition-delay: 80ms">
-              <span class="card-num">02</span>
-              <h3 data-i18n="quick-2-title">Сайти та лендинги</h3>
-              <p data-i18n="quick-2-desc">Адаптивні сторінки, корпоративні сайти, портфоліо і презентація послуг.</p>
-            </article>
-            <article class="quick-offer-card spotlight-card reveal-item" style="transition-delay: 160ms">
-              <span class="card-num">03</span>
-              <h3 data-i18n="quick-3-title">E-commerce / web-сервіси</h3>
-              <p data-i18n="quick-3-desc">Каталоги, адмінки, CRM/EDMS-інтерфейси, інтерактивні демо та web-продукти.</p>
-            </article>
-          </div>
-        </div>
-
-        <div class="service-formats" aria-labelledby="services-title">
+      <section id="services" class="section services-section reveal" aria-labelledby="services-title">
+        <div class="service-formats">
           <div class="section-heading">
             <div class="badge-dash">
               <span class="status-dot cyan"></span>
-              <span data-i18n="services-badge">Послуги</span>
+              <span data-i18n="services-badge">Послуги · Що я роблю</span>
             </div>
-            <h2 id="services-title" data-i18n="services-title">Формати роботи, які можна замовити</h2>
+            <h2 id="services-title" data-i18n="services-title">Від айдентики до готових додатків і сайтів</h2>
           </div>
 
           <div class="services-grid">
-            <article class="spotlight-card reveal-item" data-service-mark="LOGO">
+            <article class="spotlight-card reveal-item" data-service-mark="APPS">
               <span class="service-index">01</span>
-              <h3 data-i18n="srv-1-title">Логотипи та айдентика</h3>
-              <p data-i18n="srv-1-desc">Розробляю логотип, кольори, шрифти й базові правила стилю, щоб бренд виглядав впізнавано в соцмережах, на сайті та в рекламі.</p>
+              <h3 data-i18n="srv-1-title">Додатки (Windows / Android)</h3>
+              <p data-i18n="srv-1-desc">Створюю офлайн-програми, CAD-редактори, інженерні інструменти, калькулятори та польові Android-додатки під реальні бізнес-процеси.</p>
             </article>
-            <article class="spotlight-card reveal-item" data-service-mark="PROMO" style="transition-delay: 90ms">
+            <article class="spotlight-card reveal-item" data-service-mark="WEB" style="transition-delay: 80ms">
               <span class="service-index">02</span>
-              <h3 data-i18n="srv-2-title">Банери та промо-графіка</h3>
-              <p data-i18n="srv-2-desc">Створюю рекламні банери, обкладинки, афіші, креативи для постів і сторіс, які швидко читаються та тримають єдиний стиль.</p>
+              <h3 data-i18n="srv-2-title">Сайти та веб-сервіси</h3>
+              <p data-i18n="srv-2-desc">Проєктую й розробляю лендінги, корпоративні сайти, e-commerce, адмінки та CRM/EDMS-інтерфейси з чистою структурою й адаптивом.</p>
             </article>
-            <article class="spotlight-card reveal-item" data-service-mark="WEB" style="transition-delay: 180ms">
+            <article class="spotlight-card reveal-item" data-service-mark="LOGO" style="transition-delay: 160ms">
               <span class="service-index">03</span>
-              <h3 data-i18n="srv-3-title">Сайти та веб-сервіси</h3>
-              <p data-i18n="srv-3-desc">Проєктую й збираю лендінги, корпоративні сайти та веб-сервіси з чистою структурою, адаптивністю, формами й готовністю до запуску.</p>
+              <h3 data-i18n="srv-3-title">Логотипи та айдентика</h3>
+              <p data-i18n="srv-3-desc">Розробляю логотип, кольори, типографіку й базову систему стилю, щоб бренд виглядав впізнавано в соцмережах, на сайті та в рекламі.</p>
             </article>
-            <article class="spotlight-card reveal-item" data-service-mark="EDIT" style="transition-delay: 270ms">
+            <article class="spotlight-card reveal-item" data-service-mark="PROMO" style="transition-delay: 240ms">
               <span class="service-index">04</span>
-              <h3 data-i18n="srv-4-title">Редизайн та підготовка</h3>
-              <p data-i18n="srv-4-desc">Оновлюю старі макети, приводжу графіку до одного стилю, готую файли для публікації, друку або передачі команді.</p>
+              <h3 data-i18n="srv-4-title">Промо-графіка та редизайн</h3>
+              <p data-i18n="srv-4-desc">Створюю банери, обкладинки й рекламні креативи, оновлюю старі макети та готую файли до публікації, друку або передачі команді.</p>
             </article>
           </div>
         </div>
@@ -247,13 +293,14 @@
         <div class="section-heading work-heading">
           <div class="badge-dash">
             <span class="status-dot"></span>
-            <span data-i18n="work-badge">Портфоліо · Live &amp; Behance</span>
+            <span data-i18n="work-badge">Портфоліо · ПЗ, Веб &amp; Behance</span>
           </div>
           <div class="work-heading-content">
-            <h2 id="work-title" data-i18n="work-title">Добірка візуальних і веб-робіт</h2>
-            <p class="section-lead" data-i18n="work-lead">Реалізовані сайти, інтерактивні веб-демо та бренд-айдентика. Перемикайте фільтри або відкривайте проєкти наживо.</p>
+            <h2 id="work-title" data-i18n="work-title">Продукти, сайти та бренд-айдентика</h2>
+            <p class="section-lead" data-i18n="work-lead">Власні Windows/Android-програми, комерційні сайти, інтерактивні веб-демо та айдентика брендів. Обирайте напрямок або відкривайте проєкти наживо.</p>
             <div class="work-filters" role="tablist" aria-label="Фільтр проєктів">
               <button type="button" class="work-filter-btn active" data-filter="all" data-i18n="filter-all">Усі проєкти</button>
+              <button type="button" class="work-filter-btn" data-filter="software" data-i18n="filter-software">Власні продукти</button>
               <button type="button" class="work-filter-btn" data-filter="web" data-i18n="filter-web">Веб-розробка</button>
               <button type="button" class="work-filter-btn" data-filter="branding" data-i18n="filter-branding">Айдентика</button>
             </div>

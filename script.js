@@ -91,14 +91,14 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
 // Localization
 const translations = {
   uk: {
-    "brand-role": "Графічний дизайнер та веб-розробник",
+    "brand-role": "Графічний дизайнер та розробник",
     "nav-work": "Роботи",
     "nav-services": "Послуги",
     "nav-process": "Процес",
     "nav-contact": "Контакти",
-    "hero-eyebrow": "CREATIVE DESIGN & WEB STUDIO · UA / WORLDWIDE",
+    "hero-eyebrow": "DESIGN, SOFTWARE & WEB STUDIO · UA / WORLDWIDE",
     "hero-title-dash": "ГРАФІЧНИЙ<br/><span class=\"grad\">ДИЗАЙНЕР</span><br/><span class=\"amp\">&amp;</span> WEB-DEV",
-    "hero-lead-dash": "Створюю логотипи, айдентику, банери, обкладинки, сайти та веб-сервіси з характером для сучасних брендів.",
+    "hero-lead-dash": "Створюю десктопні й мобільні додатки (Windows / Android), сучасні сайти, веб-сервіси, логотипи та айдентику з характером.",
     "btn-view-work": "МОЇ РОБОТИ",
     "btn-contact": "КОНТАКТИ",
     "stat-1-val": "06+",
@@ -110,20 +110,20 @@ const translations = {
     "badge-available": "ДОСТУПНИЙ ДО РОБОТИ",
     "badge-based": "УКРАЇНА / СВІТ",
     "expertise-title": "ЕКСПЕРТИЗА",
-    "tag-1": "ЛОГОТИПИ",
-    "tag-2": "БРЕНДИНГ",
-    "tag-3": "БАНЕРИ",
-    "tag-4": "САЙТИ",
-    "tag-5": "ВЕБ-СЕРВІСИ",
-    "footer-tags": "ЛОГОТИПИ · БРЕНДИНГ · САЙТИ",
-    "footer-desc": "Створюю айдентику, обкладинки, банери, сайти та веб-сервіси для брендів.",
-    "ticker-1": "Логотипи",
-    "ticker-2": "Айдентика",
+    "tag-1": "WINDOWS ПЗ",
+    "tag-2": "ANDROID APK",
+    "tag-3": "САЙТИ",
+    "tag-4": "ВЕБ-СЕРВІСИ",
+    "tag-5": "БРЕНДИНГ",
+    "footer-tags": "ДИЗАЙН · ДОДАТКИ · САЙТИ",
+    "footer-desc": "Створюю Windows/Android-додатки, айдентику, сайти та веб-сервіси для бізнесу.",
+    "ticker-1": "Windows ПЗ",
+    "ticker-2": "Android APK",
     "ticker-3": "Веб-дизайн",
-    "ticker-4": "Поліграфія",
-    "ticker-5": "Обкладинки",
-    "ticker-6": "Банери",
-    "ticker-7": "Промо-сайти",
+    "ticker-4": "Айдентика",
+    "ticker-5": "3D САПР",
+    "ticker-6": "Логотипи",
+    "ticker-7": "Веб-сервіси",
     "ticker-8": "Брендинг",
     "quick-badge": "Що я роблю",
     "quick-title": "Від айдентики до готового веб-продукту",
@@ -133,25 +133,26 @@ const translations = {
     "quick-2-desc": "Адаптивні сторінки, корпоративні сайти, портфоліо і презентація послуг.",
     "quick-3-title": "E-commerce / web-сервіси",
     "quick-3-desc": "Каталоги, адмінки, CRM/EDMS-інтерфейси, інтерактивні демо та web-продукти.",
-    "services-badge": "Послуги",
-    "work-badge": "Портфоліо · Live & Behance",
-    "work-title": "Добірка візуальних і веб-робіт",
-    "work-lead": "Реалізовані сайти, інтерактивні веб-демо та бренд-айдентика. Перемикайте фільтри або відкривайте проєкти наживо.",
+    "services-badge": "Послуги · Що я роблю",
+    "work-badge": "Портфоліо · ПЗ, Веб & Behance",
+    "work-title": "Продукти, сайти та бренд-айдентика",
+    "work-lead": "Власні Windows/Android-програми, комерційні сайти, інтерактивні веб-демо та айдентика брендів. Обирайте напрямок або відкривайте проєкти наживо.",
     "filter-all": "Усі проєкти",
+    "filter-software": "Власні продукти",
     "filter-web": "Веб-розробка",
     "filter-branding": "Айдентика",
     "work-show-more": "Показати всі проєкти",
     "work-show-less": "Згорнути список",
     "work-behance-btn": "ДИВИТИСЯ ПРОЄКТИ НА BEHANCE",
-    "services-title": "Формати роботи, які можна замовити",
-    "srv-1-title": "Логотипи та айдентика",
-    "srv-1-desc": "Розробляю логотип, кольори, шрифти й базові правила стилю, щоб бренд виглядав впізнавано в соцмережах, на сайті та в рекламі.",
-    "srv-2-title": "Банери та промо-графіка",
-    "srv-2-desc": "Створюю рекламні банери, обкладинки, афіші, креативи для постів і сторіс, які швидко читаються та тримають єдиний стиль.",
-    "srv-3-title": "Сайти та веб-сервіси",
-    "srv-3-desc": "Проєктую й збираю лендінги, корпоративні сайти та веб-сервіси з чистою структурою, адаптивністю, формами й готовністю до запуску.",
-    "srv-4-title": "Редизайн та підготовка",
-    "srv-4-desc": "Оновлюю старі макети, приводжу графіку до одного стилю, готую файли для публікації, друку або передачі команді.",
+    "services-title": "Від айдентики до готових додатків і сайтів",
+    "srv-1-title": "Додатки (Windows / Android)",
+    "srv-1-desc": "Створюю офлайн-програми, CAD-редактори, інженерні інструменти, калькулятори та польові Android-додатки під реальні бізнес-процеси.",
+    "srv-2-title": "Сайти та веб-сервіси",
+    "srv-2-desc": "Проєктую й розробляю лендінги, корпоративні сайти, e-commerce, адмінки та CRM/EDMS-інтерфейси з чистою структурою й адаптивом.",
+    "srv-3-title": "Логотипи та айдентика",
+    "srv-3-desc": "Розробляю логотип, кольори, типографіку й базову систему стилю, щоб бренд виглядав впізнавано в соцмережах, на сайті та в рекламі.",
+    "srv-4-title": "Промо-графіка та редизайн",
+    "srv-4-desc": "Створюю банери, обкладинки й рекламні креативи, оновлюю старі макети та готую файли до публікації, друку або передачі команді.",
     "github-title": "Останні публічні репозиторії",
     "process-title": "Як народжується проєкт",
     "prc-1-desc": "Швидко фіксуємо мету, аудиторію, настрій та технічні обмеження.",
@@ -172,14 +173,14 @@ const translations = {
     "status-workflow": "СИСТЕМА: ПРОЦЕС РОБОТИ"
   },
   en: {
-    "brand-role": "Graphic Designer & Web Developer",
+    "brand-role": "Graphic Designer & Developer",
     "nav-work": "Work",
     "nav-services": "Services",
     "nav-process": "Process",
     "nav-contact": "Contact",
-    "hero-eyebrow": "CREATIVE DESIGN & WEB STUDIO · UA / WORLDWIDE",
+    "hero-eyebrow": "DESIGN, SOFTWARE & WEB STUDIO · UA / WORLDWIDE",
     "hero-title-dash": "GRAPHIC<br/><span class=\"grad\">DESIGNER</span><br/><span class=\"amp\">&amp;</span> WEB-DEV",
-    "hero-lead-dash": "I craft logos, brand identities, banners, covers, websites, and web services with distinct visual character.",
+    "hero-lead-dash": "I build desktop & mobile apps (Windows / Android), modern websites, web services, logos, and brand identities with distinct character.",
     "btn-view-work": "VIEW WORK",
     "btn-contact": "CONTACT",
     "stat-1-val": "06+",
@@ -191,20 +192,20 @@ const translations = {
     "badge-available": "AVAILABLE FOR WORK",
     "badge-based": "UKRAINE / WORLDWIDE",
     "expertise-title": "EXPERTISE",
-    "tag-1": "LOGOS",
-    "tag-2": "BRANDING",
-    "tag-3": "BANNERS",
-    "tag-4": "WEBSITES",
-    "tag-5": "WEB SERVICES",
-    "footer-tags": "LOGOS · BRANDING · WEBSITES",
-    "footer-desc": "Creating identity, covers, banners, websites and web services for brands.",
-    "ticker-1": "Logos",
-    "ticker-2": "Identity",
+    "tag-1": "WINDOWS APPS",
+    "tag-2": "ANDROID APK",
+    "tag-3": "WEBSITES",
+    "tag-4": "WEB SERVICES",
+    "tag-5": "BRANDING",
+    "footer-tags": "DESIGN · APPS · WEBSITES",
+    "footer-desc": "Building Windows/Android apps, brand identities, websites and web services.",
+    "ticker-1": "Windows Apps",
+    "ticker-2": "Android APK",
     "ticker-3": "Web Design",
-    "ticker-4": "Print Design",
-    "ticker-5": "Covers",
-    "ticker-6": "Banners",
-    "ticker-7": "Promo Sites",
+    "ticker-4": "Identity",
+    "ticker-5": "3D CAD",
+    "ticker-6": "Logos",
+    "ticker-7": "Web Services",
     "ticker-8": "Branding",
     "quick-badge": "What I do",
     "quick-title": "From identity to a finished web product",
@@ -214,25 +215,26 @@ const translations = {
     "quick-2-desc": "Responsive pages, corporate sites, portfolios and service presentation.",
     "quick-3-title": "E-commerce / web services",
     "quick-3-desc": "Catalogs, admin panels, CRM/EDMS interfaces, interactive demos and web products.",
-    "services-badge": "Services",
-    "work-badge": "Portfolio · Live & Behance",
-    "work-title": "Selected visual & web work",
-    "work-lead": "Launched websites, interactive web demos, and brand identity systems. Filter by focus or open projects live.",
+    "services-badge": "Services · What I do",
+    "work-badge": "Portfolio · Software, Web & Behance",
+    "work-title": "Software products, websites & brand identity",
+    "work-lead": "Own Windows/Android software products, commercial websites, interactive web demos, and brand identity systems. Filter by focus or open live projects.",
     "filter-all": "All projects",
+    "filter-software": "Own Software",
     "filter-web": "Web Development",
     "filter-branding": "Brand Identity",
     "work-show-more": "Show all projects",
     "work-show-less": "Show less",
     "work-behance-btn": "VIEW PROJECTS ON BEHANCE",
-    "services-title": "Work formats you can order",
-    "srv-1-title": "Logos & Identity",
-    "srv-1-desc": "I design logos, colors, type and basic style rules so the brand feels recognizable across social media, websites and advertising.",
-    "srv-2-title": "Banners & Promo Graphics",
-    "srv-2-desc": "I create ad banners, covers, posters, post and story creatives that read quickly and keep one consistent visual style.",
-    "srv-3-title": "Websites & Web Services",
-    "srv-3-desc": "I design and build landing pages, corporate sites and web services with clear structure, responsiveness, forms and launch-ready polish.",
-    "srv-4-title": "Redesign & Preparation",
-    "srv-4-desc": "I refresh old layouts, align graphics into one style, and prepare files for publishing, print or handoff to a team.",
+    "services-title": "From brand identity to finished apps & websites",
+    "srv-1-title": "Desktop & Mobile Apps",
+    "srv-1-desc": "I build offline Windows desktop software, CAD editors, engineering tools, calculators, and Android field apps tailored to real workflows.",
+    "srv-2-title": "Websites & Web Services",
+    "srv-2-desc": "I design and build landing pages, corporate sites, e-commerce storefronts, admin panels, and CRM/EDMS interfaces ready to launch.",
+    "srv-3-title": "Logos & Brand Identity",
+    "srv-3-desc": "I design logos, colors, typography, and cohesive style systems so brands look sharp across websites, social media, and print.",
+    "srv-4-title": "Promo Graphics & Redesign",
+    "srv-4-desc": "I create ad banners, covers, and campaign creatives, refresh legacy layouts, and prepare files for web, print, or team handoff.",
     "github-title": "Latest public repositories",
     "process-title": "How a project is born",
     "prc-1-desc": "Quickly defining the goal, audience, mood, and technical constraints.",
@@ -728,4 +730,38 @@ initSpotlightAndTilt();
   window.addEventListener("resize", init);
   init();
   animate();
+})();
+
+// Smooth cross-page transitions for internal navigation
+(function initSmoothPageTransitions() {
+  window.addEventListener("pageshow", () => {
+    document.body.classList.remove("is-page-leaving");
+  });
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("a[href]");
+    if (!link) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    if (link.hasAttribute("download") || link.target === "_blank") return;
+
+    const href = link.getAttribute("href") || "";
+    if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+
+    let dest;
+    try {
+      dest = new URL(link.href, window.location.href);
+    } catch {
+      return;
+    }
+    if (dest.origin !== window.location.origin) return;
+    if (dest.pathname === window.location.pathname && dest.hash) return;
+
+    e.preventDefault();
+    document.body.classList.add("is-page-leaving");
+    setTimeout(() => {
+      window.location.href = dest.href;
+    }, 180);
+  });
 })();
