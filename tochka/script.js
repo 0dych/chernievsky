@@ -33,30 +33,47 @@ if (window.matchMedia('(pointer: fine)').matches) {
   });
 }
 
-// Interactive Live Screenshots Switcher
+// Interactive Live Screenshots Switcher (Desktop v2.4.2 + Android v2.4.1)
 const SHOTS = [
   {
     src: 'screenshots/shot-editor.png',
-    title: 'Редактор схем будівель, зонування та потоків НАССР',
-    desc: 'Архітектурні стіни, магнітні двері/вікна, гігієнічні зони з площею в м², авто-легенда, компас і штамп підприємства з 4 полями підписів.',
+    title: 'Світлий CAD-редактор v2.4.2 — схеми, потоки та штамп',
+    desc: 'Оновлений інженерний інтерфейс із хованням бічних панелей, авторозмірами стін у метрах, площами зон у м², розумним аудитом НАССР, авто-легендою та штампом підприємства на 4 підписи.',
+    isMobile: false,
   },
   {
-    src: 'screenshots/shot-audit.png',
-    title: 'Розумний аудит НАССР у реальному часі',
-    desc: 'Автоматична перевірка перетинів брудних і чистих потоків, відстаней між пастками (>15 м / >10 м), родентицидів у чистих зонах та УФ-ламп.',
+    src: 'screenshots/shot-crm.png',
+    title: 'Вбудована Міні-CRM — База об’єктів та клієнтів',
+    desc: 'Єдиний локальний реєстр клієнтів: пошук, категорії (Виробництво, Склад, HoReCa, Рітейл), контроль прострочених і найближчих візитів, повний бекап .tochka-backup та експорт в Excel.',
+    isMobile: false,
   },
   {
-    src: 'screenshots/shot-custom.png',
-    title: '3-рівневий пест-контроль, автонумерація та реєстр точок',
-    desc: 'Зовнішній і внутрішній периметри (Рівні 1–3, живоловки, УФ-лампи, повзаючі комахи), автоматичний підрахунок у легенді, налаштування препаратів і миттєвий перехід до кожної пастки.',
+    src: 'screenshots/shot-quote.png',
+    title: 'Калькулятор кошторису та Комерційної пропозиції (КП PDF)',
+    desc: 'Автоматично підраховує всі розставлені на схемі пастки, контейнери та УФ-лампи, множить на ваші тарифи монтажу й щомісячного обслуговування та формує фірмовий PDF із КП в 1 клік.',
+    isMobile: false,
   },
   {
-    src: 'screenshots/shot-pest.png',
-    title: 'Готові шаблони об’єктів для швидкого старту',
-    desc: 'Починайте з готового плану (Кафе/Ресторан, Склад із рампою, Харчовий цех, Продуктовий магазин) або завантажуйте власний скан/PDF плану БТІ.',
+    src: 'screenshots/shot-journal.png',
+    title: 'Журнал обходів, Графік трендів та імпорт із телефона',
+    desc: 'Фіксуйте результати кожного обходу (Норма / Поїдання / Активність), імпортуйте польові звіти .tochka з Android, друкуйте Акт PDF та показуйте аудиторам динаміку активності.',
+    isMobile: false,
+  },
+  {
+    src: 'screenshots/shot-mobile-qr.png',
+    title: 'Android «Tochka Інспектор» v2.4.1 — Польовий QR-обхід',
+    desc: 'Швидкий QR-сканер (BarcodeDetector + jsQR) із ліхтариком для темних складів: 1 натискання на статус пастки, авточас перевірки, лічильник зауважень і відправка звіту .tochka у месенджер.',
+    isMobile: true,
+  },
+  {
+    src: 'screenshots/shot-mobile-sketch.png',
+    title: 'Android «Tochka Інспектор» v2.4.1 — Мобільний CAD-скетчер',
+    desc: 'Малюйте план об’єкта пальцем із магнітною прив’язкою стін, кімнатами, дверима, обладнанням, зонами й пастками прямо на виїзді та надсилайте готовий .tochka в офіс на Windows-ПК.',
+    isMobile: true,
   },
 ];
 
+const stageWrapEl = document.getElementById('stage-wrap');
 const stageImg = document.getElementById('stage-img');
 const stageTitle = document.getElementById('stage-title');
 const stageDesc = document.getElementById('stage-desc');
@@ -72,6 +89,7 @@ function selectShot(idx) {
   currentShotIdx = safeIdx;
   stageImg.src = shot.src;
   stageImg.alt = shot.title;
+  if (stageWrapEl) stageWrapEl.classList.toggle('is-mobile-shot', Boolean(shot.isMobile));
   if (stageTitle) stageTitle.textContent = shot.title;
   if (stageDesc) stageDesc.textContent = shot.desc;
   tabBtns.forEach((b, i) => {
@@ -155,3 +173,37 @@ document.querySelectorAll('.faq-q').forEach((btn) => {
     if (item) item.classList.toggle('open');
   });
 });
+
+// Smooth cross-page transitions for internal navigation
+(function initSmoothPageTransitions() {
+  window.addEventListener('pageshow', () => {
+    document.body.classList.remove('is-page-leaving');
+  });
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href]');
+    if (!link) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    if (link.hasAttribute('download') || link.target === '_blank') return;
+
+    const href = link.getAttribute('href') || '';
+    if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
+
+    let dest;
+    try {
+      dest = new URL(link.href, window.location.href);
+    } catch {
+      return;
+    }
+    if (dest.origin !== window.location.origin) return;
+    if (dest.pathname === window.location.pathname && dest.hash) return;
+
+    e.preventDefault();
+    document.body.classList.add('is-page-leaving');
+    setTimeout(() => {
+      window.location.href = dest.href;
+    }, 180);
+  });
+})();

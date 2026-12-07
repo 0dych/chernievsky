@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#07080a" />
+    <title>Tochka Електрик v2.2.1 — Програма для електриків: 2D/3D САПР, щитова DIN, СЕС і кошторис</title>
+    <meta
+      name="description"
+      content="Професійний офлайн САПР для електриків і проєктувальників: 2D-план у мм, розгортки стін, конструктор щитової DIN + наліпки 1:1, лабораторія СЕС і блекаутів, 3D-перегляд, авто-аудит ПУЕ, кошторис, DXF та 5-сторінковий PDF-альбом. 20 запусків демо безкоштовно."
+    />
+    <meta
+      name="keywords"
+      content="Tochka Електрик, програма для електриків, схема електропроводки, САПР електрика, конструктор щитової DIN, наліпки на щит, однолінійна схема, розгортка стін розетки, розрахунок перерізу кабелю ПУЕ, симулятор СЕС блекаут, кошторис електромонтажу, AutoCAD DXF електрика"
+    />
+    <meta name="author" content="Іван Чернієвський (Chernievsky Ivan)" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://0dych.github.io/chernievsky/tochka_e/" />
+    <link rel="icon" type="image/png" href="logo.png" />
+
+    <!-- Open Graph / Telegram / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:site_name" content="Tochka Електрик" />
+    <meta property="og:url" content="https://0dych.github.io/chernievsky/tochka_e/" />
+    <meta property="og:title" content="Tochka Електрик v2.2.1 — 2D/3D САПР для електриків, щитова DIN і СЕС" />
+    <meta
+      property="og:description"
+      content="5 режимів в одній офлайн-програмі: 2D-план у мм, розгортки стін, щитова DIN + наліпки 1:1, лабораторія СЕС і блекаутів, 3D Three.js, кошторис і 5-сторінковий PDF-альбом."
+    />
+    <meta property="og:image" content="https://0dych.github.io/chernievsky/tochka_e/screenshots/shot-2d.png" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tochka Електрик v2.2.1 — 2D/3D САПР для електриків (Windows)" />
+    <meta
+      name="twitter:description"
+      content="2D-план у мм, розгортки стін, щитова DIN, лабораторія СЕС і блекаутів, 3D, аудит ПУЕ, кошторис та DXF/PDF."
+    />
+    <meta name="twitter:image" content="https://0dych.github.io/chernievsky/tochka_e/screenshots/shot-2d.png" />
+
+    <!-- Structured Data (JSON-LD: SoftwareApplication + FAQPage) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "Tochka Електрик",
+            "applicationCategory": "DesignApplication",
+            "operatingSystem": "Windows 10, Windows 11",
+            "softwareVersion": "2.2.1",
+            "url": "https://0dych.github.io/chernievsky/tochka_e/",
+            "image": "https://0dych.github.io/chernievsky/tochka_e/screenshots/shot-2d.png",
+            "description": "Точний офлайн САПР-редактор електромонтажних схем для Windows: 2D-план у міліметрах, розгортки стін, конструктор щитової DIN з наліпками 1:1, лабораторія СЕС і блекаутів, 3D-перегляд, аудит ПУЕ, кошторис, AutoCAD DXF та 5-сторінковий PDF-альбом.",
+            "author": {
+              "@type": "Person",
+              "name": "Іван Чернієвський",
+              "url": "https://0dych.github.io/chernievsky/"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "UAH",
+              "description": "20 безкоштовних запусків демо-версії; повна офлайн-ліцензія — ціна договірна"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Чи потрібен інтернет для роботи Tochka Електрик?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Ні. Програма встановлюється на Windows 10/11 і працює на 100% офлайн — включно з 3D-переглядом, Лабораторією СЕС, аудитом ПУЕ, експортом PDF та DXF."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Чи можна завантажити план від дизайнера в PDF або AutoCAD DXF?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Так, можна завантажити PDF або фото плану БТІ з калібруванням масштабу, імпортувати стіни напряму з ASCII DXF та експортувати готовий план назад у DXF по шарах."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Що входить у 5-сторінковий PDF-альбом?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "План розеток і силових ліній, план освітлення, розгортки стін із висотами, компоновка щитової + однолінійна схема, специфікація матеріалів та кошторис зі штампом і логотипом майстра."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Unbounded:wght@600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Tochka Електрик">
+        <span class="brand-mark">
+          <img src="logo.png" alt="Tochka Електрик логотип" />
+        </span>
+        <span class="brand-text">
+          <strong>Tochka Електрик</strong>
+          <small>by Chernievsky Ivan · v2.2.1</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Навігація">
+        <a href="../index.html">← Головна</a>
+        <a href="#screenshots">Скріншоти</a>
+        <a href="#features">Фішки</a>
+        <a href="#benefits">Переваги</a>
+        <a href="#pricing">Ліцензія</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <a class="header-cta" href="#contact">
+        <span>ОТРИМАТИ v2.2.1</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero-dash" aria-labelledby="hero-title">
+        <div class="hero-copy-dash">
+          <div class="eyebrow-dash">
+            <span class="status-dot"></span>
+            <span>WINDOWS DESKTOP v2.2.1 · 5 РЕЖИМІВ · 100% ОФЛАЙН</span>
+          </div>
+
+          <h1 id="hero-title" class="title-dash">
+            TOCHKA<br /><span class="grad">ЕЛЕКТРИК</span><br /><span class="amp">&amp;</span> 3D САПР
+          </h1>
+
+          <p class="hero-lead-dash">
+            Точний офлайн САПР-редактор для електриків, інженерів та дизайнерів: <b>2D-план у міліметрах</b>, <b>розгортки стін</b>, <b>конструктор щитової на DIN-рейках</b>, <b>лабораторія СЕС і блекаутів</b>, <b>3D-перегляд</b> та автоматичний <b>кошторис + 5-сторінковий PDF-альбом</b> — без щомісячних підписок.
+          </p>
+
+          <div class="hero-actions-dash">
+            <a
+              class="btn-dash primary"
+              href="https://drive.google.com/file/d/1fOVeAPcOBb75kh3DcbfuyMi8Dyyz88hZ/view?usp=sharing"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span>ЗАВАНТАЖИТИ ДЕМО (20 ЗАПУСКІВ)</span>
+              <span aria-hidden="true">⬇</span>
+            </a>
+            <a class="btn-dash secondary" href="#screenshots">
+              <span>ДИВИТИСЬ СКРІНШОТИ</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-pill">
+              <strong class="accent">5-В-1</strong>
+              <span>2D · СТІНИ · ЩИТ · ЛАБ · 3D</span>
+            </div>
+            <div class="stat-pill">
+              <strong>20</strong>
+              <span>БЕЗКОШТ. ЗАПУСКІВ</span>
+            </div>
+            <div class="stat-pill">
+              <strong>0 ₴/МІС</strong>
+              <span>НАЗАВЖДИ ОФЛАЙН</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual-dash">
+          <div class="hero-window">
+            <div class="window-bar">
+              <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="window-title">Tochka Електрик v2.2.1 — 2D План / 3D САПР (Windows x64)</span>
+              <span class="window-live" style="color: var(--accent);">● v2.2.1</span>
+            </div>
+            <div class="window-shot" data-zoom>
+              <img
+                src="screenshots/shot-2d.png"
+                alt="Інтерфейс Tochka Електрик v2.2.1 — 2D-план електропроводки у міліметрах"
+              />
+              <span class="zoom-pill">🔍 Натисніть для збільшення</span>
+            </div>
+            <div class="window-footer">
+              <span><strong>Експорт:</strong> 5-стор. PDF-альбом · AutoCAD DXF · Excel · КП PDF · Наліпки 1:1</span>
+              <span style="color: var(--cyan);">Windows 10 / 11 · Offline</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ticker hero-ticker" aria-hidden="true">
+          <div class="ticker-track">
+            <span>2D CAD у міліметрах</span><span class="ticker-sep">✦</span>
+            <span class="is-outline">Розгортка стін</span><span class="ticker-sep">✦</span>
+            <span>Щитова DIN + Наліпки 1:1</span><span class="ticker-sep">✦</span>
+            <span class="is-outline">Лабораторія СЕС і Блекаут</span><span class="ticker-sep">✦</span>
+            <span>Інтерактивний 3D</span><span class="ticker-sep">✦</span>
+            <span class="is-outline">Кошторис + КП PDF</span><span class="ticker-sep">✦</span>
+            <span>AutoCAD DXF</span><span class="ticker-sep">✦</span>
+            <span class="is-outline">Аудит ПУЕ</span><span class="ticker-sep">✦</span>
+            <!-- duplicate for seamless loop -->
+            <span>2D CAD у міліметрах</span><span class="ticker-sep">✦</span>
+            <span class="is-outline">Розгортка стін</span><span class="ticker-sep">✦</span>
+            <span>Щитова DIN + Наліпки 1:1</span><span class="ticker-sep">✦</span>
+            <span class="is-outline">Лабораторія СЕС і Блекаут</span><span class="ticker-sep">✦</span>
+            <span>Інтерактивний 3D</span><span class="ticker-sep">✦</span>
+            <span class="is-outline">Кошторис + КП PDF</span><span class="ticker-sep">✦</span>
+            <span>AutoCAD DXF</span><span class="ticker-sep">✦</span>
+            <span class="is-outline">Аудит ПУЕ</span><span class="ticker-sep">✦</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIVE SCREENSHOTS -->
+      <section id="screenshots" class="section" aria-labelledby="shots-title">
+        <div class="section-heading">
+          <div class="badge-dash">
+            <span class="status-dot cyan"></span>
+            <span>Живі скріншоти програми · Версія 2.2.1</span>
+          </div>
+          <h2 id="shots-title">Усі 5 режимів та автокошторис в одному вікні</h2>
+          <p class="section-lead">
+            Реальні знімки інтерфейсу Tochka Електрик v2.2.1 без рендерів. Клікніть на будь-який екран, щоб роздивитися деталі у повній роздільній здатності.
+          </p>
+        </div>
+
+        <div class="shots-tabs" role="tablist">
+          <button type="button" class="shot-tab active">01 · 2D План (мм)</button>
+          <button type="button" class="shot-tab">02 · Розгортка стін</button>
+          <button type="button" class="shot-tab">03 · Щитова DIN</button>
+          <button type="button" class="shot-tab">04 · Лабораторія СЕС</button>
+          <button type="button" class="shot-tab">05 · 3D Перегляд</button>
+          <button type="button" class="shot-tab">06 · Кошторис і КП</button>
+        </div>
+
+        <div class="shots-stage">
+          <div id="stage-wrap" class="shots-stage-img" data-zoom>
+            <img
+              id="stage-img"
+              src="screenshots/shot-2d.png"
+              alt="2D План електромонтажу у міліметрах — Tochka Електрик v2.2.1"
+            />
+            <span class="zoom-pill">🔍 Відкрити на весь екран</span>
+          </div>
+          <div class="shots-stage-meta">
+            <div>
+              <h3 id="stage-title">2D План у міліметрах — стіни, електроточки та авто-траси</h3>
+              <p id="stage-desc">
+                81 елемент (розетки, вимикачі, світло, техніка, щити, СЕС), матеріали стін (Бетон / Цегла / Газоблок / ГКЛ), підсвітка груп щита, авто-траси пучками, сітка спотів, підкладка PDF/БТІ та імпорт/експорт DXF.
+              </p>
+            </div>
+            <a class="btn-dash primary" href="#contact" style="height: 44px; padding: 0 20px;">
+              <span>ОТРИМАТИ v2.2.1</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="shots-thumbs">
+          <button type="button" class="shot-thumb active">
+            <img src="screenshots/shot-2d.png" alt="2D План" loading="lazy" decoding="async" />
+            <span>01 · 2D План</span>
+          </button>
+          <button type="button" class="shot-thumb">
+            <img src="screenshots/shot-elevation.png" alt="Розгортка стін" loading="lazy" decoding="async" />
+            <span>02 · Розгортка стін</span>
+          </button>
+          <button type="button" class="shot-thumb">
+            <img src="screenshots/shot-panel.png" alt="Конструктор щитової DIN" loading="lazy" decoding="async" />
+            <span>03 · Щитова DIN</span>
+          </button>
+          <button type="button" class="shot-thumb">
+            <img src="screenshots/shot-lab.png" alt="Лабораторія СЕС і блекаутів" loading="lazy" decoding="async" />
+            <span>04 · Лабораторія</span>
+          </button>
+          <button type="button" class="shot-thumb">
+            <img src="screenshots/shot-3d.png" alt="3D Перегляд Three.js" loading="lazy" decoding="async" />
+            <span>05 · 3D Модель</span>
+          </button>
+          <button type="button" class="shot-thumb">
+            <img src="screenshots/shot-bom.png" alt="Специфікація та Кошторис" loading="lazy" decoding="async" />
+            <span>06 · Кошторис</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- FEATURES -->
+      <section id="features" class="section" aria-labelledby="features-title">
+        <div class="section-heading">
+          <div class="badge-dash">
+            <span class="status-dot"></span>
+            <span>Повний інженерний інструментарій · v2.2.1</span>
+          </div>
+          <h2 id="features-title">Усе для проєктування та монтажу електрики в одній програмі</h2>
+          <p class="section-lead">
+            Замінює AutoCAD, Excel і ручні розрахунки: кресліть по плану БТІ чи DXF, збирайте щит на DIN-рейках, перевіряйте блекаут у Лабораторії та видавайте клієнту готовий PDF-альбом і кошторис.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="spotlight-card feature-card">
+            <span class="card-num">01 / 2D CAD У МІЛІМЕТРАХ + DXF</span>
+            <h3>Точний план, підкладка БТІ та AutoCAD DXF</h3>
+            <p>
+              Бібліотека з <b>81 елемента</b> (розетки, прохідні вимикачі, LED, тепла підлога, LAN/TV, СЕС, техніка). Завантажуйте <b>PDF / фото БТІ</b> із калібруванням масштабу або <b>імпортуйте стіни з DXF</b>. Авто-траси пучками, авто-нумерація груп, сітка спотів і готові шаблони кімнат.
+            </p>
+            <div class="feature-tags">
+              <span>81 елемент</span>
+              <span>Імпорт / Експорт DXF</span>
+              <span>Підкладка PDF/БТІ</span>
+            </div>
+          </article>
+
+          <article class="spotlight-card feature-card">
+            <span class="card-num">02 / РОЗГОРТКА СТІН (ВИД ЗБОКУ)</span>
+            <h3>Точні висоти монтажу, рамки 1–5 постів і штроби</h3>
+            <p>
+              Подвійний клік по будь-якій стіні відкриває її розгортку з орієнтирами висот (300 / 900 / 1100 / 1500 / 1800 / 2400 мм). Перетягуйте блоки розеток, накладайте меблі на просвіт і малюйте вертикальні/горизонтальні штроби з урахуванням матеріалу стіни.
+            </p>
+            <div class="feature-tags">
+              <span>Висоти в мм</span>
+              <span>Рамки 1–5 постів</span>
+              <span>Меблі на просвіт</span>
+            </div>
+          </article>
+
+          <article class="spotlight-card feature-card">
+            <span class="card-num">03 / КОНСТРУКТОР ЩИТОВОЇ DIN</span>
+            <h3>DIN-рейки, однолінійна схема та наліпки 1:1</h3>
+            <p>
+              <b>41 DIN-модуль</b> (Hager, ABB, Schneider тощо): ввідні автомати, реле напруги ZUBR, ПЗВ, дифавтомати, контактори, шини PE/N. Є <b>авто-збірка щита прямо з 2D-плану</b>, автоматична <b>однолінійна схема</b>, балансування 3 фаз та друк <b>наліпок на щит 1:1 у PDF</b>.
+            </p>
+            <div class="feature-tags">
+              <span>Авто-збірка з плану</span>
+              <span>Однолінійна схема</span>
+              <span>Наліпки 1:1 PDF</span>
+            </div>
+          </article>
+
+          <article class="spotlight-card feature-card">
+            <span class="card-num">04 / ЛАБОРАТОРІЯ СЕС І БЛЕКАУТІВ</span>
+            <h3>Симулятор навантаження, вибивання автоматів та АКБ</h3>
+            <p>
+              Вмикайте реальні прилади на групах, тестуйте <b>ПЗВ (35 мА)</b> та <b>пускові струми ×3.5</b>. Унікальний <b>24-годинний симулятор блекаутів</b> (графік 4/4 год тощо) із розрахунком сонячних панелей (СЕС), інвертора, генератора та ємності <b>АКБ LiFePO4</b>.
+            </p>
+            <div class="feature-tags">
+              <span>Тест ПЗВ і пуску ×3.5</span>
+              <span>СЕС + LiFePO4</span>
+              <span>Графік блекаутів 24г</span>
+            </div>
+          </article>
+
+          <article class="spotlight-card feature-card">
+            <span class="card-num">05 / 3D ПЕРЕГЛЯД + АУДИТ ПУЕ</span>
+            <h3>Інтерактивна 3D-модель та перевірка норм</h3>
+            <p>
+              Миттєвий перехід у <b>3D (Three.js)</b> із текстурами цегли/газоблоку/бетону, прорізами вікон і дверей, 3D-кабелями (гофра, стяжка, штроба) та режимом <b>«Рентген стін»</b>. Вбудований <b>Авто-аудит ПУЕ</b> + <b>Калькулятор перерізу кабелю (ΔU)</b>.
+            </p>
+            <div class="feature-tags">
+              <span>3D + Рентген стін</span>
+              <span>Авто-аудит ПУЕ</span>
+              <span>Калькулятор ΔU</span>
+            </div>
+          </article>
+
+          <article class="spotlight-card feature-card">
+            <span class="card-num">06 / КОШТОРИС, EXCEL І 5-СТОР. PDF</span>
+            <h3>Автопідрахунок кабелів, штроб і КП для замовника</h3>
+            <p>
+              Програма сама рахує метраж кабелів (<b>горизонталь + вертикальні спуски + запас %</b>), отвори під підрозетники й штроблення окремо по бетону/газоблоку/цеглі, підставляє ваш прайс (грн/$) та генерує <b>Excel</b>, <b>КП PDF</b> і <b>5-сторінковий PDF-альбом</b> зі штампом майстра.
+            </p>
+            <div class="feature-tags">
+              <span>5-стор. PDF-альбом</span>
+              <span>Кошторис грн / $</span>
+              <span>Експорт Excel (CSV)</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- WHY IT'S CONVENIENT: WORKFLOW + COMPARISON -->
+      <section id="benefits" class="section" aria-labelledby="benefits-title">
+        <div class="section-heading">
+          <div class="badge-dash">
+            <span class="status-dot cyan"></span>
+            <span>Чому це зручно електрику та замовнику</span>
+          </div>
+          <h2 id="benefits-title">Від плану БТІ до готового проєкту й кошторису за 15 хвилин</h2>
+          <p class="section-lead">
+            Замовник бачить свій майбутній ремонт у 3D, точну кількість розеток, щит і кошторис — а ви економите години ручних підрахунків і закриваєте більше об’єктів.
+          </p>
+        </div>
+
+        <div class="workflow-grid" style="margin-bottom: 24px;">
+          <article class="workflow-step spotlight-card">
+            <div class="step-top">
+              <div class="step-num">01</div>
+              <div class="step-tag">2D + СТІНИ</div>
+            </div>
+            <h3 class="step-title">Креслення за планом</h3>
+            <p class="step-desc">Завантажуйте PDF/фото БТІ або DXF, розставляйте розетки, світло, траси й задавайте висоти на розгортках стін.</p>
+          </article>
+
+          <article class="workflow-step spotlight-card">
+            <div class="step-top">
+              <div class="step-num">02</div>
+              <div class="step-tag">ЩИТ + ПУЕ</div>
+            </div>
+            <h3 class="step-title">Авто-збірка щита</h3>
+            <p class="step-desc">Зберіть щит на DIN-рейках в 1 клік із плану, перевірте перевантаження в Аудиті ПУЕ та роздрукуйте наліпки 1:1.</p>
+          </article>
+
+          <article class="workflow-step spotlight-card">
+            <div class="step-top">
+              <div class="step-num">03</div>
+              <div class="step-tag">ЛАБ + 3D</div>
+            </div>
+            <h3 class="step-title">3D і тест блекауту</h3>
+            <p class="step-desc">Покажіть клієнту 3D-модель із трасами та перевірте в Лабораторії, скільки годин витримає АКБ і інвертор при відключенні світла.</p>
+          </article>
+
+          <article class="workflow-step spotlight-card">
+            <div class="step-top">
+              <div class="step-num">04</div>
+              <div class="step-tag">PDF + EXCEL</div>
+            </div>
+            <h3 class="step-title">Кошторис і Альбом</h3>
+            <p class="step-desc">Вивантажте 5-сторінковий PDF-альбом (плани, розгортки, щит, однолінійна схема, кошторис) та КП із вашим логотипом.</p>
+          </article>
+        </div>
+
+        <div class="compare-wrap spotlight-card">
+          <div class="compare-scroll">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Критерій</th>
+                  <th>Папір / Paint / AutoCAD</th>
+                  <th>Онлайн-планувальники</th>
+                  <th class="is-hl">Tochka Електрик v2.2.1</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>Підрахунок кабелів і штроб</b></td>
+                  <td>Вручну з ризиком помилок</td>
+                  <td>Відсутній або приблизний</td>
+                  <td class="is-hl">Автоматично (з висотами і запасом %)</td>
+                </tr>
+                <tr>
+                  <td><b>Щитова DIN + Наліпки 1:1</b></td>
+                  <td>Малювати з нуля</td>
+                  <td>Відсутні</td>
+                  <td class="is-hl">Авто-збірка + Однолінійна + PDF 1:1</td>
+                </tr>
+                <tr>
+                  <td><b>Симулятор СЕС і блекаутів</b></td>
+                  <td>Окремі таблиці</td>
+                  <td>Відсутній</td>
+                  <td class="is-hl">Вбудована Лабораторія 24 год</td>
+                </tr>
+                <tr>
+                  <td><b>3D + Розгортки стін</b></td>
+                  <td>Складно і довго</td>
+                  <td>Без електричних трас</td>
+                  <td class="is-hl">Автоматично з одного 2D-плану</td>
+                </tr>
+                <tr>
+                  <td><b>Офлайн і підписки</b></td>
+                  <td>AutoCAD ~1 800 $/рік</td>
+                  <td>Тільки з інтернетом + підписка</td>
+                  <td class="is-hl">100% Офлайн · 0 ₴/міс назавжди</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- LICENSING / DEMO -->
+      <section id="pricing" class="section" aria-labelledby="pricing-title">
+        <div class="section-heading">
+          <div class="badge-dash">
+            <span class="status-dot"></span>
+            <span>Просте ліцензування · Без щомісячних підписок</span>
+          </div>
+          <h2 id="pricing-title">Спробуйте 20 запусків безкоштовно — активуйте назавжди</h2>
+          <p class="section-lead">
+            Повний функціонал доступний одразу у пробній версії. Після перевірки на реальному об’єкті активуйте програму офлайн-ключем <code>TOCHKA-...</code> без обмежень по часу.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Demo -->
+          <article class="spotlight-card price-card">
+            <div class="price-top">
+              <h3>Пробна версія</h3>
+              <span class="price-tag">Спробувати</span>
+            </div>
+            <div class="price-amount">
+              <span class="price-val">0 ₴</span>
+            </div>
+            <div class="price-sub">20 повноцінних запусків без обмежень</div>
+            <ul class="price-list">
+              <li>Усі 5 режимів: 2D, Розгортки, Щитова, Лабораторія, 3D</li>
+              <li>Експорт 5-сторінкового PDF, AutoCAD DXF, Excel та КП</li>
+              <li>Швидкий інсталятор <code>Tochka_Elektrik_Setup_2.2.1.exe</code></li>
+              <li>Усі створені проєкти зберігаються після активації</li>
+            </ul>
+            <div class="price-actions">
+              <a
+                class="btn-dash secondary"
+                href="https://drive.google.com/file/d/1fOVeAPcOBb75kh3DcbfuyMi8Dyyz88hZ/view?usp=sharing"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span>ЗАВАНТАЖИТИ SETUP v2.2.1</span>
+                <span>⬇</span>
+              </a>
+              <div class="price-note">Windows 10 / 11 (x64) · Google Drive</div>
+            </div>
+          </article>
+
+          <!-- Personal Lifetime -->
+          <article class="spotlight-card price-card featured">
+            <div class="price-top">
+              <h3>Майстер (1 ПК)</h3>
+              <span class="price-tag">НАЗАВЖДИ</span>
+            </div>
+            <div class="price-amount">
+              <span class="price-val">Договірна</span>
+            </div>
+            <div class="price-sub">Разова оплата · Безстроково на 1 ПК · 0 ₴/міс</div>
+            <ul class="price-list">
+              <li><b>Персональний офлайн-ключ</b> <code>TOCHKA-...</code> на 1 ПК</li>
+              <li>Безлімітна кількість проєктів, поверхів, PDF і DXF</li>
+              <li>Власний логотип, реквізити й прайс-лист (грн/$) у КП</li>
+              <li>Оновлення в межах версії 2.x та пряма підтримка</li>
+              <li>Окупається з першого ж замовлення електромонтажу</li>
+            </ul>
+            <div class="price-actions">
+              <a
+                class="btn-dash primary"
+                href="https://t.me/epicdramma?text=%D0%94%D0%BE%D0%B1%D1%80%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C!%20%D0%A6%D1%96%D0%BA%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D0%BB%D1%96%D1%86%D0%B5%D0%BD%D0%B7%D1%96%D1%8F%20Tochka%20%D0%95%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%B8%D0%BA%20v2.2.1."
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span>ДІЗНАТИСЯ ЦІНУ В TELEGRAM</span>
+                <span>↗</span>
+              </a>
+              <div class="price-note">
+                або <a href="https://wa.me/380964098097?text=%D0%94%D0%BE%D0%B1%D1%80%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C!%20%D0%A6%D1%96%D0%BA%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20Tochka%20%D0%95%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%B8%D0%BA%20v2.2.1." target="_blank" rel="noreferrer">написати у WhatsApp ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Team / Studio -->
+          <article class="spotlight-card price-card">
+            <div class="price-top">
+              <h3>Бригада / Студія</h3>
+              <span class="price-tag">Для команд</span>
+            </div>
+            <div class="price-amount">
+              <span class="price-val">Договірна</span>
+            </div>
+            <div class="price-sub">Для команд від 3 ПК · Безстроково</div>
+            <ul class="price-list">
+              <li><b>Окремі офлайн-ключі</b> для інженерів та бригадирів</li>
+              <li>Ідеально для електромонтажних компаній і дизайн-студій</li>
+              <li>Єдиний формат проєктів <code>.tochka-el.json</code> і DXF</li>
+              <li>Пріоритетна підтримка та допомога з налаштуванням</li>
+            </ul>
+            <div class="price-actions">
+              <a
+                class="btn-dash secondary"
+                href="https://t.me/epicdramma?text=%D0%94%D0%BE%D0%B1%D1%80%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C!%20%D0%A6%D1%96%D0%BA%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%BD%D0%B0%20%D0%BB%D1%96%D1%86%D0%B5%D0%BD%D0%B7%D1%96%D1%8F%20Tochka%20%D0%95%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%B8%D0%BA%20v2.2.1."
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span>ЗАПИТАТИ ДЛЯ КОМАНДИ</span>
+                <span>↗</span>
+              </a>
+              <div class="price-note">Можлива оплата на ФОП або картку</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="section" aria-labelledby="faq-title">
+        <div class="section-heading">
+          <div class="badge-dash">
+            <span class="status-dot emerald"></span>
+            <span>Часті запитання</span>
+          </div>
+          <h2 id="faq-title">Відповіді перед початком роботи</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-q">
+              <span>Чи потрібен інтернет для роботи Tochka Електрик?</span>
+              <span class="plus">+</span>
+            </button>
+            <div class="faq-a">
+              Ні. Програма встановлюється на ваш Windows-ПК (Windows 10 / 11 x64) і працює на 100% офлайн — включно з 3D-переглядом, Лабораторією СЕС, аудитом ПУЕ, експортом PDF та DXF. Жодних хмарних підписок і сторонніх серверів.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>Чи можна завантажити план від дизайнера в PDF або AutoCAD DXF?</span>
+              <span class="plus">+</span>
+            </button>
+            <div class="faq-a">
+              Так! Ви можете завантажити будь-який PDF або фото плану БТІ як підкладку, відкалібрувати масштаб по одній відомій стіні, або імпортувати готові стіни напряму з текстового ASCII DXF (AutoCAD). Також готовий план можна експортувати назад у DXF по шарах.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>Як точно програма рахує кабель та штроби в Кошторисі?</span>
+              <span class="plus">+</span>
+            </button>
+            <div class="faq-a">
+              Tochka Електрик автоматично додає до горизонтальної довжини кабелю вертикальні спуски/підйоми від кожної розетки й вимикача (згідно з їхніми висотами на розгортці стін) плюс ваш % запасу. Штроблення та отвори під підрозетники окремо групуються за матеріалом стін (бетон, цегла, газоблок, ГКЛ).
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>Що входить у 5-сторінковий PDF-альбом?</span>
+              <span class="plus">+</span>
+            </button>
+            <div class="faq-a">
+              1) План розеток і силових ліній, 2) План освітлення та вимикачів, 3) Розгортки стін із висотами, 4) Компоновка щитової + Однолінійна схема, 5) Специфікація матеріалів та кошторис — усе оформлено зі штампом, вашим логотипом і контактами. Окремо можна роздрукувати наліпки на DIN-щит у масштабі 1:1.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>Як працює пробна версія на 20 запусків та активація?</span>
+              <span class="plus">+</span>
+            </button>
+            <div class="faq-a">
+              Після встановлення <a href="https://drive.google.com/file/d/1fOVeAPcOBb75kh3DcbfuyMi8Dyyz88hZ/view?usp=sharing" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;"><code>Tochka_Elektrik_Setup_2.2.1.exe</code> ⬇</a> ви одразу маєте 20 повноцінних запусків без урізаних функцій. Щоб активувати програму назавжди, скопіюйте Код ПК (<code>TCHK-...</code>) у вікні ліцензії, надішліть його розробнику та вставте отриманий офлайн-ключ <code>TOCHKA-...</code>.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT CTA -->
+      <section id="contact" class="contact-section" aria-labelledby="contact-title">
+        <div class="contact-dash-wrap">
+          <div class="contact-header-dash">
+            <div class="badge-dash">
+              <span class="status-dot"></span>
+              <span>ШВИДКА ВИДАЧА КЛЮЧІВ · ПІДТРИМКА РОЗРОБНИКА</span>
+            </div>
+            <span class="contact-loc">ВІДПОВІДАЮ ПРОТЯГОМ ДНЯ · УКРАЇНА</span>
+          </div>
+
+          <h2 id="contact-title" class="contact-title-dash">
+            Спробуйте <span class="grad">Tochka Електрик v2.2.1</span> на реальному об’єкті вже сьогодні.
+          </h2>
+
+          <div class="contact-actions">
+            <a
+              class="btn-dash primary"
+              href="https://drive.google.com/file/d/1fOVeAPcOBb75kh3DcbfuyMi8Dyyz88hZ/view?usp=sharing"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span>ЗАВАНТАЖИТИ SETUP v2.2.1 (0 ₴)</span>
+              <span aria-hidden="true">⬇</span>
+            </a>
+
+            <a
+              class="contact-link-dash telegram"
+              href="https://t.me/epicdramma?text=%D0%94%D0%BE%D0%B1%D1%80%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C!%20%D0%A6%D1%96%D0%BA%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20Tochka%20%D0%95%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%B8%D0%BA%20v2.2.1."
+              target="_blank"
+              rel="noreferrer"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.14-.28.28-.48.28l.19-2.85 5.177-4.677c.225-.225-.05-.35-.35-.15l-6.398 4.025-2.76-.864c-.603-.189-.614-.603.126-.893l10.783-4.156c.5-.189.938.113.712 1.253z"/>
+              </svg>
+              <span>НАПИСАТИ В TELEGRAM</span>
+            </a>
+
+            <a
+              class="contact-link-dash whatsapp"
+              href="https://wa.me/380964098097?text=%D0%94%D0%BE%D0%B1%D1%80%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C!%20%D0%A6%D1%96%D0%BA%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20Tochka%20%D0%95%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%B8%D0%BA%20v2.2.1."
+              target="_blank"
+              rel="noreferrer"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+              </svg>
+              <span>ЗВ’ЯЗАТИСЯ У WHATSAPP</span>
+            </a>
+
+            <a
+              class="contact-link-dash site"
+              href="../index.html"
+            >
+              <span>ПОРТФОЛІО РОЗРОБНИКА ↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-logo">
+            <img src="logo.png" alt="Tochka Електрик" />
+          </span>
+          <div class="footer-brand-text">
+            <strong class="footer-name">© 2026 Іван Чернієвський · Tochka Електрик</strong>
+            <span class="footer-tagline">САПР електромонтажних схем, розгорток стін, щитової, СЕС та 3D</span>
+          </div>
+        </div>
+        <div class="footer-icons">
+          <a href="https://0dych.github.io/chernievsky/" target="_blank" rel="noreferrer" aria-label="Портфоліо">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </a>
+          <a href="https://github.com/0dych" target="_blank" rel="noreferrer" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          </a>
+          <a href="https://www.behance.net/ichernievsky" target="_blank" rel="noreferrer" aria-label="Behance">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M22 7h-7v-2h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14h-8.027c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988h-6.466v-14.967h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zm-3.466-8.988h3.584c2.508 0 2.906-3-.312-3h-3.272v3zm3.391 3h-3.391v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-bottom">
+        <span>Designed &amp; built with ♥ in Ukraine</span>
+        <span>Tochka Електрик v2.2.1 · Windows 10 / 11 (x64)</span>
+      </div>
+    </footer>
+
+    <!-- Mobile Floating Bottom Dock -->
+    <nav class="mobile-dock" aria-label="Мобільна навігація">
+      <a href="#screenshots"><span>Скріни</span></a>
+      <a href="#features"><span>Фішки</span></a>
+      <a href="#pricing"><span>Ліцензія</span></a>
+      <a href="#contact"><span>Зв’язок</span></a>
+    </nav>
+
+    <!-- Fullscreen Screenshot Lightbox -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Перегляд скріншота">
+      <div class="lightbox-inner">
+        <div class="lightbox-bar">
+          <span id="lightbox-caption"></span>
+          <button type="button" id="lightbox-close" class="lightbox-close">✕ Закрити (Esc)</button>
+        </div>
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
